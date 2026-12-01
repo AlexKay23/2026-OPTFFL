@@ -29,40 +29,8 @@ library(gt)
 library(gtExtras)
 library(ggimage)
 
-nfl_player_stats <- nflreadr::load_player_stats(seasons = most_recent_season(),summary_level = "reg")
-nfl_player_ids <- load_ff_playerids() %>%
-  select(gsis_id, espn_id, name, position, team) %>%
-  filter(!is.na(gsis_id), !is.na(espn_id))
-
-#in nfl_players_stats player_id = gsis_id in nfl_player_ids
-# gsis_id to match the nflreadr data together
-# then need espn_id from player_id to match to fflr data
-
-
-
-player_data_with_ids <- nfl_player_ids %>%
-  inner_join(nfl_player_stats, by = join_by(gsis_id == player_id)) %>%
-  mutate(
-    espn_id = as.integer(espn_id),
-    half_ppr_score = (receptions * 0.5) + fantasy_points
-  ) %>%
-  select(gsis_id, espn_id, name, headshot_url,receptions, fantasy_points, half_ppr_score,position.x)
-
-fflr::ffl_id(leagueId = 710908445)
-ffl_id(leagueId = "710908445")
-logo <- league_teams(seasonId = 2026) %>% 
-  select(2:4)
-
-ffl_id(leagueId = 710908445)
-draft_results_2026 <- draft_recap(seasonId = 2026)
-
-draft_with_stats <- draft_results_2026 %>%
-  mutate(player_id = as.integer(playerId)) %>%
-  left_join(player_data_with_ids, by = join_by(playerId == espn_id)) %>% 
-  select(-c(3,5,8,11,16)) %>% 
-  left_join(logo, by="abbrev") %>% 
-  mutate(position = case_when(position.x == "PK" ~ "K",
-                              TRUE ~ position.x))
+source("Draft Recap/Draft_Analysis_Data_Setup.R")
+draft_with_stats
 
 # D/ST are not in the data set and appear as NA
 # KAY pick 98 (Stribbling) has scored 0 points, so there is no data
