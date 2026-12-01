@@ -231,7 +231,7 @@ static_cumulative_plot_animate <- ggplot(score_rank_by_week) +
 
 animation <- static_cumulative_plot_animate+
   facet_null()+
-  geom_text(x=1150,y=-15,
+  geom_text(x=1350,y=-15,
             family = "Trebuchet",
             aes(label = as.character(scoringPeriodId)),
             size = 30)+
