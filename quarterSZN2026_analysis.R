@@ -23,7 +23,7 @@ fflr::ffl_id(leagueId = 710908445)
 
 # Load Data ####
 
-scoring_week <- 12
+scoring_week <- 13
 
 logo <- league_teams(seasonId = 2026) %>% 
   select(2:4)
@@ -68,8 +68,8 @@ w11_roster_Qszn <- fflr::team_roster(seasonId = 2026,scoringPeriodId = 11) %>% m
   filter(lineupSlot != "BE")
 w12_roster_Qszn <- fflr::team_roster(seasonId = 2026,scoringPeriodId = 12) %>% map(.,as_tibble) %>% map_dfr(.,~.x) %>%
   filter(lineupSlot != "BE")
-# w13_roster_Qszn <- fflr::team_roster(seasonId = 2026,scoringPeriodId = 13) %>% map(.,as_tibble) %>% map_dfr(.,~.x) %>% 
-#   filter(lineupSlot != "BE")
+w13_roster_Qszn <- fflr::team_roster(seasonId = 2026,scoringPeriodId = 13) %>% map(.,as_tibble) %>% map_dfr(.,~.x) %>%
+  filter(lineupSlot != "BE")
 # w14_roster_Qszn <- fflr::team_roster(seasonId = 2026,scoringPeriodId = 14) %>% map(.,as_tibble) %>% map_dfr(.,~.x) %>% 
 #   filter(lineupSlot != "BE")
 
@@ -86,7 +86,8 @@ qzn_data <- list(w1_roster_Qszn,
      w9_roster_Qszn,
      w10_roster_Qszn,
      w11_roster_Qszn,
-     w12_roster_Qszn) %>% 
+     w12_roster_Qszn,
+     w13_roster_Qszn) %>% 
   reduce(full_join) %>% distinct() %>% inner_join(.,logo)
 
 
