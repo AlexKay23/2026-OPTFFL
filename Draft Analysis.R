@@ -30,7 +30,18 @@ library(gtExtras)
 library(ggimage)
 
 source("Draft Recap/Draft_Analysis_Data_Setup.R")
+source("Draft Recap/DST_Point_Calculation.R")
 draft_with_stats
+draft_with_stats <- draft_with_stats %>%
+  left_join(
+    dst_mapped %>% select(cityName, dst_total_points),
+    by = c("name.x" = "cityName")
+  ) %>%
+  mutate(
+    half_ppr_score = coalesce(dst_total_points, half_ppr_score)
+  ) %>%
+  select(-dst_total_points)
+
 
 # D/ST are not in the data set and appear as NA
 # KAY pick 98 (Stribbling) has scored 0 points, so there is no data

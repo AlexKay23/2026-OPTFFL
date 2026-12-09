@@ -97,3 +97,48 @@ dst_2026_totals <- base_def_2026 %>%
       (sf * 2)
   ) %>%
   select(team, dst_total_points)
+
+
+# 1. Create a clean team abbreviation -> full name bridge
+team_lookup <- teams_colors_logos %>%
+  select(team_abbr, team_name)
+
+# 2. Map full names onto dst_2026_totals
+dst_mapped <- dst_2026_totals %>%
+  left_join(team_lookup, by = c("team" = "team_abbr")) %>% 
+  mutate(cityName = case_when(team == "ARI" ~ "Arizona",
+                              team == "ATL" ~ "Atlanta",
+                              team == "BAL" ~ "Baltimore",
+                              team == "BUF" ~ "Buffalo",
+                              team == "CAR" ~ "Carolina",
+                              team == "CHI" ~ "Chicago",
+                              team == "CIN" ~ "Cincinnati",
+                              team == "CLE" ~ "Cleveland",
+                              team == "DAL" ~ "Dallas",
+                              team == "DEN" ~ "Denver",
+                              team == "DET" ~ "Detroit",
+                              team == "GB" ~ "Green Bay",
+                              team == "HOU" ~ "Houston",
+                              team == "IND" ~ "Indianapolis",
+                              team == "JAX" ~ "Jacksonville",
+                              team == "KC" ~ "Kansas City",
+                              team == "LA" ~ "L.A Rams",
+                              team == "LAC" ~ "L.A Chargers",
+                              team == "LV" ~ "Las Vegas",
+                              team == "MIA" ~ "Miami",
+                              team == "MIN" ~ "Minnesota",
+                              team == "NE" ~ "New England",
+                              team == "NO" ~ "New Orelans",
+                              team == "NYG" ~ "New York Giants",
+                              team == "NYJ" ~ "New York Jets",
+                              team == "PHI" ~ "Philadelphia",
+                              team == "PIT" ~ "Pittsburgh",
+                              team == "SEA" ~ "Seattle",
+                              team == "SF" ~ "San Francisco",
+                              team == "TB" ~ "Tampa Bay",
+                              team == "TEN" ~ "Tennessee",
+                              team == "WAS" ~ "Washington",
+                              ))
+
+
+
