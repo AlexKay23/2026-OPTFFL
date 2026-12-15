@@ -98,7 +98,7 @@ w14_roster <- fflr::team_roster(seasonId = 2026, scoringPeriodId = 14) %>% map(.
   filter(lineupSlot != "BE") %>% group_by(abbrev) %>% mutate(totalScore = sum(actualScore,na.rm = TRUE)) %>%
   select(2,4,17)
 
-d <- list(w1_roster,w2_roster,w3_roster,w4_roster,w5_roster,w6_roster,w7_roster,w8_roster,w9_roster,w10_roster,w11_roster,w12_roster,w13_roster) %>% 
+d <- list(w1_roster,w2_roster,w3_roster,w4_roster,w5_roster,w6_roster,w7_roster,w8_roster,w9_roster,w10_roster,w11_roster,w12_roster,w13_roster,w14_roster) %>% 
   reduce(full_join) %>% distinct() %>% inner_join(.,logo)
 
 d_col <- d %>% summarise(all_score = sum(totalScore,na.rm = T)) %>% inner_join(.,logo)
@@ -231,7 +231,7 @@ static_cumulative_plot_animate <- ggplot(score_rank_by_week) +
 
 animation <- static_cumulative_plot_animate+
   facet_null()+
-  geom_text(x=1350,y=-15,
+  geom_text(x=1450,y=-15,
             family = "Trebuchet",
             aes(label = as.character(scoringPeriodId)),
             size = 30)+
