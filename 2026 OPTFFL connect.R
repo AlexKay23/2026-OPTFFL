@@ -22,7 +22,7 @@ showtext_auto()
 # install.packages("remotes")
 # remotes::install_github("k5cents/fflr")
 
-scoring_week <- 13
+scoring_week <- 14
 
 library(fflr)
 library(nflverse)
@@ -94,9 +94,9 @@ w12_roster <- fflr::team_roster(seasonId = 2026, scoringPeriodId = 12) %>% map(.
 w13_roster <- fflr::team_roster(seasonId = 2026, scoringPeriodId = 13) %>% map(.,as_tibble) %>% map_dfr(.,~.x) %>%
   filter(lineupSlot != "BE") %>% group_by(abbrev) %>% mutate(totalScore = sum(actualScore,na.rm = TRUE)) %>%
   select(2,4,17)
-# w14_roster <- fflr::team_roster(seasonId = 2026, scoringPeriodId = 14) %>% map(.,as_tibble) %>% map_dfr(.,~.x) %>% 
-#   filter(lineupSlot != "BE") %>% group_by(abbrev) %>% mutate(totalScore = sum(actualScore,na.rm = TRUE)) %>% 
-#   select(2,4,17)
+w14_roster <- fflr::team_roster(seasonId = 2026, scoringPeriodId = 14) %>% map(.,as_tibble) %>% map_dfr(.,~.x) %>%
+  filter(lineupSlot != "BE") %>% group_by(abbrev) %>% mutate(totalScore = sum(actualScore,na.rm = TRUE)) %>%
+  select(2,4,17)
 
 d <- list(w1_roster,w2_roster,w3_roster,w4_roster,w5_roster,w6_roster,w7_roster,w8_roster,w9_roster,w10_roster,w11_roster,w12_roster,w13_roster) %>% 
   reduce(full_join) %>% distinct() %>% inner_join(.,logo)
@@ -297,7 +297,7 @@ standings_table <- league_standings(seasonId = 2026) %>%
     locations = cells_column_labels(columns = c(playoffSeed, record))
   )
 
-gtsave(standings_table,"w13.png")
+gtsave(standings_table,"w14.png")
 
 standings_table %>%  gtsave("StandingsRankings.png",expand=10)
 
