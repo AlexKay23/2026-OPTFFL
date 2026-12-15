@@ -303,10 +303,10 @@ pts_for_vs_against_plot <- ggplot(standings_data,
   geom_hline(yintercept = mean(standings_data$pointsAgainst),color="darkgreen",linewidth=1.5,alpha=0.4)+
   # annotate("text",y = mean(standings_data$pointsAgainst)+5,x=425,label="avg pts against")+
   # annotate("text",x=mean(standings_data$pointsFor)-5,y=265,label="avg pts For",angle=90)+
-  annotate("text",x= 1000,y=1000,label = "Lucky or Bad?",size=5,fontface="bold")+
-  annotate("text",x= 1350, y=1000, label = "Easy Schedule",size=5,fontface="bold")+
-  annotate("text",x= 1350, y= 1350, label= "Battle Tested",size=5,fontface="bold")+
-  annotate("text",x= 1000,y=1350,label="Tough Schedule",size=5,fontface="bold")+
+  annotate("text",x= 1200,y=1150,label = "Lucky or Bad?",size=5,fontface="bold")+
+  annotate("text",x= 1550, y=1150, label = "Easy Schedule",size=5,fontface="bold")+
+  annotate("text",x= 1550, y= 1600, label= "Battle Tested",size=5,fontface="bold")+
+  annotate("text",x= 1200,y=1600,label="Tough Schedule",size=5,fontface="bold")+
   theme_bw()+
   theme(text = element_text(family = "Trebuchet",face = "bold"),
         plot.title = element_text(hjust = 0.5,size = 24),
