@@ -7,8 +7,22 @@ library(magick)
 library(rsvg)
 library(httr)
 
+##### Notes ####
+# nfl_player_stats was stats to get player draft_with_stats.
+# nfl_player_ids contains ID data that allows player data to be merged with leauge data in the fflr package.
+# The leauge is an espn leauage, so that is the reason espn_id was used.
+# 
+# After that I used player stats to caluculate kicker points and put that into the half_ppr_score column so that
+# I could have thier data in the column with the "traditional" players.
+# 
+# Used the fflr package draft_recap() function to get the draft information.
+# 
+# draft_with_stats takes the draft data and the stats data and joins them.
+# I had to hard code a lot of the D/ST info, for that see DST_Point_Calculation
+# 
+# draftPosVfinishPos was used to calculate to shows how far off the position ranking is from the draft pick was for that position.
 
-######
+##### Player Stats and ID tables + Kicker Point Calculations ####
 
 # https://github.com/k5cents/fflr
 # install.packages("remotes")
@@ -57,6 +71,7 @@ player_data_with_ids <- nfl_player_ids %>%
   group_by(position.x) %>% 
   mutate(pos_rank = rank(-half_ppr_score))
 
+##### Leauge Draft data ####
 
 fflr::ffl_id(leagueId = 710908445)
 ffl_id(leagueId = "710908445")
@@ -65,6 +80,8 @@ logo <- league_teams(seasonId = 2026) %>%
 
 ffl_id(leagueId = 710908445)
 draft_results_2026 <- draft_recap(seasonId = 2026)
+
+##### Combining draft and stats data ####
 
 draft_with_stats <- draft_results_2026 %>%
   mutate(player_id = as.integer(playerId)) %>%
@@ -113,9 +130,67 @@ draft_with_stats <- draft_results_2026 %>%
                               TRUE ~ position))
 
 
+##### Data for draft vs final placement by position ####
 
 draftPosVfinishPos <- draft_with_stats %>% 
+  mutate(half_ppr_score = case_when(row_number() == 59 ~ 145.55,
+                                  row_number() == 115 ~ 146.44,
+                                  row_number() == 122 ~ 123.32,
+                                  row_number() == 128 ~ 154.36,
+                                  row_number() == 140 ~ 133.80,
+                                  row_number() == 145 ~ 153.80,
+                                  row_number() == 146 ~ 122.52,
+                                  row_number() == 152 ~ 128.2,
+                                  row_number() == 153 ~ 139.84,
+                                  row_number() == 157 ~ 134.32,
+                                  row_number() == 162 ~ 137.12,
+                                  row_number() == 163 ~ 127.56,
+                                  row_number() == 165 ~ 114.88,
+                                  row_number() == 166 ~ 184.56,
+                                  row_number() == 170 ~ 148.24,
+                                  row_number() == 180 ~ 166.00,
+                                  row_number() == 182 ~ 148.00,
+                                  .default = half_ppr_score)) %>% 
+  mutate(position = case_when(row_number() == 98 ~ "WR",
+                              .default = position)) %>% 
+  mutate(pos_rank = case_when(row_number() == 59 ~ 10,
+                              row_number() == 115 ~ 9,
+                              row_number() == 122 ~ 25,
+                              row_number() == 128 ~ 4,
+                              row_number() == 140 ~ 17,
+                              row_number() == 145 ~ 5,
+                              row_number() == 146 ~ 26,
+                              row_number() == 152 ~ 21,
+                              row_number() == 153 ~ 13,
+                              row_number() == 157 ~ 16,
+                              row_number() == 162 ~ 14,
+                              row_number() == 163 ~ 22,
+                              row_number() == 165 ~ 30,
+                              row_number() == 166 ~ 1,
+                              row_number() == 170 ~ 8,
+                              row_number() == 180 ~ 2,
+                              row_number() == 182 ~ 7,
+                              .default = pos_rank)) %>% 
   group_by(position) %>% 
   mutate(pos_draft_rank = rank(pickId)) %>% 
   mutate(pick_diff = pos_draft_rank - pos_rank) %>% 
-  ungroup()
+  ungroup() %>% 
+  mutate(pos_rank = case_when(row_number() == 59 ~ 10,
+                              row_number() == 115 ~ 9,
+                              row_number() == 122 ~ 25,
+                              row_number() == 128 ~ 4,
+                              row_number() == 140 ~ 17,
+                              row_number() == 145 ~ 5,
+                              row_number() == 146 ~ 26,
+                              row_number() == 152 ~ 21,
+                              row_number() == 153 ~ 13,
+                              row_number() == 157 ~ 16,
+                              row_number() == 162 ~ 14,
+                              row_number() == 163 ~ 22,
+                              row_number() == 165 ~ 30,
+                              row_number() == 166 ~ 1,
+                              row_number() == 170 ~ 8,
+                              row_number() == 180 ~ 2,
+                              row_number() == 182 ~ 7,
+                              .default = pos_rank))
+  
