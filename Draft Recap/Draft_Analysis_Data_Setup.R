@@ -133,7 +133,7 @@ draft_with_stats <- draft_results_2026 %>%
 ##### Data for draft vs final placement by position ####
 
 draftPosVfinishPos <- draft_with_stats %>% 
-  mutate(half_ppr_score = case_when(row_number() == 59 ~ 145.55,
+  mutate(half_ppr_score = case_when(row_number() == 59 ~ 145.55,  # These numbers are hard coded from dst_mapped.csv
                                   row_number() == 115 ~ 146.44,
                                   row_number() == 122 ~ 123.32,
                                   row_number() == 128 ~ 154.36,
@@ -175,7 +175,7 @@ draftPosVfinishPos <- draft_with_stats %>%
   mutate(pos_draft_rank = rank(pickId)) %>% 
   mutate(pick_diff = pos_draft_rank - pos_rank) %>% 
   ungroup() %>% 
-  mutate(pos_rank = case_when(row_number() == 59 ~ 10,
+  mutate(pos_rank = case_when(row_number() == 59 ~ 10, # These numbers are hard coded from dst_mapped.csv
                               row_number() == 115 ~ 9,
                               row_number() == 122 ~ 25,
                               row_number() == 128 ~ 4,
