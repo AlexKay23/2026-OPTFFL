@@ -1,0 +1,33 @@
+team,dst_total_points,team_name,cityName,rank
+MIN,184.56,Minnesota Vikings,Minnesota,1
+TB,166,Tampa Bay Buccaneers,Tampa Bay,2
+CIN,157.16,Cincinnati Bengals,Cincinnati,3
+SEA,154.36,Seattle Seahawks,Seattle,4
+PIT,153.8,Pittsburgh Steelers,Pittsburgh,5
+SF,151.92000000000002,San Francisco 49ers,San Francisco,6
+GB,148.24,Green Bay Packers,Green Bay,7
+CHI,148,Chicago Bears,Chicago,8
+HOU,146.44,Houston Texans,Houston,9
+DEN,145.88,Denver Broncos,Denver,10
+CAR,141.84,Carolina Panthers,Carolina,11
+NYG,140.12,New York Giants,New York Giants,12
+CLE,139.84,Cleveland Browns,Cleveland,13
+NE,137.12,New England Patriots,New England,14
+BUF,136.68,Buffalo Bills,Buffalo,15
+KC,134.32,Kansas City Chiefs,Kansas City,16
+BAL,133.8,Baltimore Ravens,Baltimore,17
+IND,132.04,Indianapolis Colts,Indianapolis,18
+NO,131.76,New Orleans Saints,New Orelans,19
+LV,130.04,Las Vegas Raiders,Las Vegas,20
+WAS,128.2,Washington Commanders,Washington,21
+DET,127.56,Detroit Lions,Detroit,22
+JAX,126.84,Jacksonville Jaguars,Jacksonville,23
+NYJ,126.36,New York Jets,New York Jets,24
+LA,123.32,Los Angeles Rams,L.A Rams,25
+PHI,122.52,Philadelphia Eagles,Philadelphia,26
+ATL,119.68,Atlanta Falcons,Atlanta,27
+MIA,118.80000000000001,Miami Dolphins,Miami,28
+TEN,117.52,Tennessee Titans,Tennessee,29
+LAC,114.88,Los Angeles Chargers,L.A Chargers,30
+ARI,107.24000000000001,Arizona Cardinals,Arizona,31
+DAL,107.08000000000001,Dallas Cowboys,Dallas,32

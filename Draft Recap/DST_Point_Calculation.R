@@ -2,6 +2,7 @@
 
 library(tidyverse)
 library(nflreadr)
+library(nflfastR)
 
 pbp_2026 <- load_pbp(seasons = 2026) %>%
   filter(season_type == "REG", !is.na(defteam))
@@ -138,7 +139,9 @@ dst_mapped <- dst_2026_totals %>%
                               team == "TB" ~ "Tampa Bay",
                               team == "TEN" ~ "Tennessee",
                               team == "WAS" ~ "Washington",
-                              ))
+                              )) %>% 
+  arrange(desc(dst_total_points)) %>% 
+  mutate(rank = rank(-dst_total_points))
 
 
-
+write_csv(dst_mapped,"Draft Recap/dst_mapped.csv")

@@ -30,7 +30,7 @@ library(gtExtras)
 library(ggimage)
 
 source("Draft Recap/Draft_Analysis_Data_Setup.R")
-source("Draft Recap/DST_Point_Calculation.R")
+read_csv("Draft Recap/dst_mapped.csv") #source("Draft Recap/DST_Point_Calculation.R")
 draft_with_stats
 draft_with_stats <- draft_with_stats %>%
   left_join(
@@ -93,13 +93,10 @@ ggplot(draft_with_stats,aes(x=pickId,y=half_ppr_score))+geom_image(aes(image = l
 ### pick_diff shows how far off the position ranking is from the draft pick was for that position
 ### Example: Gibbs was the 1st RB drafted, and is ranked RB1, so its 0. was picked at exact value for the position.
 draftPosVfinishPos <- draft_with_stats %>% 
-      group_by(position) %>% 
-      mutate(pos_rank = rank(-half_ppr_score)) %>% 
-      ungroup() %>% 
-      group_by(position) %>% 
-      mutate(pos_draft_rank = rank(pickId)) %>% 
-      mutate(pick_diff = pos_draft_rank - pos_rank) %>% 
-      ungroup()
+  group_by(position) %>% 
+  mutate(pos_draft_rank = rank(pickId)) %>% 
+  mutate(pick_diff = pos_draft_rank - pos_rank) %>% 
+  ungroup()
 
 ## team average
 ### testing on a single team

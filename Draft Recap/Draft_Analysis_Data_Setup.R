@@ -53,7 +53,10 @@ player_data_with_ids <- nfl_player_ids %>%
       kicker_score,
       (receptions * 0.5) + fantasy_points
     )) %>% 
-  select(gsis_id, espn_id, name, headshot_url,receptions, fantasy_points, half_ppr_score,position.x)
+  select(gsis_id, espn_id, name, headshot_url,receptions, fantasy_points, half_ppr_score,position.x) %>% 
+  group_by(position.x) %>% 
+  mutate(pos_rank = rank(-half_ppr_score))
+
 
 fflr::ffl_id(leagueId = 710908445)
 ffl_id(leagueId = "710908445")
@@ -105,14 +108,13 @@ draft_with_stats <- draft_results_2026 %>%
                                   row_number() == 170 ~ "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
                                   row_number() == 180 ~ "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
                                   row_number() == 182 ~ "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
-                                  .default = headshot_url))
+                                  .default = headshot_url)) %>% 
+  mutate(position = case_when(is.na(position) ~ "D/ST",
+                              TRUE ~ position))
 
 
 
 draftPosVfinishPos <- draft_with_stats %>% 
-  group_by(position) %>% 
-  mutate(pos_rank = rank(-half_ppr_score)) %>% 
-  ungroup() %>% 
   group_by(position) %>% 
   mutate(pos_draft_rank = rank(pickId)) %>% 
   mutate(pick_diff = pos_draft_rank - pos_rank) %>% 
