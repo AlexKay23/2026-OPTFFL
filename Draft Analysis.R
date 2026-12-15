@@ -30,7 +30,7 @@ library(gtExtras)
 library(ggimage)
 
 source("Draft Recap/Draft_Analysis_Data_Setup.R")
-read_csv("Draft Recap/dst_mapped.csv") #source("Draft Recap/DST_Point_Calculation.R")
+dst_mapped <- read_csv("Draft Recap/dst_mapped.csv") #source("Draft Recap/DST_Point_Calculation.R")
 draft_with_stats
 draft_with_stats <- draft_with_stats %>%
   left_join(
@@ -139,25 +139,33 @@ draftPosVfinishPos %>%
 
 
 draftPosVfinishPos %>% 
-  select(pickId,name.x,position.x,headshot_url,logo,pos_draft_rank,pos_rank,pick_diff) %>% 
-  relocate(logo,.after = pickId) %>% 
-  relocate(headshot_url, .before = name.x) %>%
+  select(pickId, logo, headshot_url, name.x, position, pos_draft_rank, pos_rank, pick_diff) %>% 
   gt() %>% 
-  text_transform(
-    locations = cells_body(columns = c(logo,headshot_url)),
-    fn = function(x) {
-      web_image(url = x, height = 50)
-    }
+  tab_header(
+    title = md("**Drafted Position vs. Positional Finish**"),
+    subtitle = "Comparing each pick's positional final ranking to where they were drafted"
   ) %>% 
-  cols_label(pickId = "Pick Number",
-             logo = "Team",
-             headshot_url= " ",
-             name.x = "Player Name",
-             position.x = "Position",
-             pos_draft_rank = "Positional Drafted Rank",
-             pos_rank = "Positional Ranking",
-             pick_diff = "Rank Differnce from Drafted"
-             
-             )
-
-
+  gt_img_rows(columns = logo, height = 30) %>% 
+  gt_img_rows(columns = headshot_url, height = 40) %>% 
+  gt_merge_stack(col1 = name.x, col2 = position) %>% 
+  cols_label(
+    pickId = "Pick Number",
+    logo = "Team",
+    headshot_url = "",
+    name.x = "Player",
+    pos_draft_rank = "Positional Drafted Rank",
+    pos_rank = "Positional Ranking",
+    pick_diff = "Rank Difference from Drafted"
+  ) %>% 
+  fmt_number(columns = pick_diff, decimals = 0, force_sign = TRUE) %>% 
+  data_color(columns = pick_diff,
+             palette = c("#7B3402", "#ffffff", "#0c4e01"), #Brown is bad value, green is best value
+             domain = c(-100, 34)) %>% 
+  cols_align(align = "center", columns = c(pickId, logo, pos_draft_rank, pos_rank, pick_diff)) %>% 
+  cols_align(align = "left", columns = name.x) %>% 
+  tab_options(
+    data_row.padding = px(6),
+    column_labels.font.weight = "bold"
+  ) %>% 
+  opt_table_font(font = "Trebuchet")
+  
