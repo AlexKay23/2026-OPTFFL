@@ -137,7 +137,7 @@ draftPosVfinishPos %>%
   ) +
   facet_wrap(vars(abbrev), scales = "free_y")
 
-
+# Positional Table
 draftPosVfinishPos %>% 
   select(pickId, logo, headshot_url, name.x, position, pos_draft_rank, pos_rank, pick_diff) %>% 
   gt() %>% 
@@ -169,3 +169,33 @@ draftPosVfinishPos %>%
   ) %>% 
   opt_table_font(font = "Trebuchet")
   
+# Total Points Table
+draftPosVfinishPos %>% 
+  select(pickId, logo, headshot_url, name.x, position, total_pts_rank, total_draft_diff) %>% 
+  gt() %>% 
+  tab_header(
+    title = md("**Pick Ranking vs. Total Points Ranking**"),
+    subtitle = "Comparing each pick's total points and their end of season rank"
+  ) %>% 
+  gt_img_rows(columns = logo, height = 30) %>% 
+  gt_img_rows(columns = headshot_url, height = 40) %>% 
+  gt_merge_stack(col1 = name.x, col2 = position) %>% 
+  cols_label(
+    pickId = "Pick Number",
+    logo = "Team",
+    headshot_url = "",
+    name.x = "Player",
+    total_pts_rank = "Points Ranking",
+    total_draft_diff = "Rank Difference from Drafted"
+  ) %>% 
+  fmt_number(columns = total_draft_diff, decimals = 0, force_sign = TRUE) %>% 
+  data_color(columns = total_draft_diff,
+             palette = c("#7B3402", "#ffffff", "#0c4e01"), #Brown is bad value, green is best value
+             domain = c(-250, 111)) %>% 
+  cols_align(align = "center", columns = c(pickId, logo, total_pts_rank, total_draft_diff)) %>% 
+  cols_align(align = "left", columns = name.x) %>% 
+  tab_options(
+    data_row.padding = px(6),
+    column_labels.font.weight = "bold"
+  ) %>% 
+  opt_table_font(font = "Trebuchet")

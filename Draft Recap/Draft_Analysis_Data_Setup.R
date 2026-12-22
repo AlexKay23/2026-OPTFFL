@@ -69,7 +69,9 @@ player_data_with_ids <- nfl_player_ids %>%
     )) %>% 
   select(gsis_id, espn_id, name, headshot_url,receptions, fantasy_points, half_ppr_score,position.x) %>% 
   group_by(position.x) %>% 
-  mutate(pos_rank = rank(-half_ppr_score))
+  mutate(pos_rank = rank(-half_ppr_score)) %>% 
+  ungroup() %>% 
+  mutate(total_pts_rank = rank(-half_ppr_score))
 
 ##### Leauge Draft data ####
 
@@ -192,5 +194,7 @@ draftPosVfinishPos <- draft_with_stats %>%
                               row_number() == 170 ~ 8,
                               row_number() == 180 ~ 2,
                               row_number() == 182 ~ 7,
-                              .default = pos_rank))
+                              .default = pos_rank)) %>% 
+  mutate(total_pts_rank = rank(-half_ppr_score)) %>% 
+  mutate(total_draft_diff = pickId - total_pts_rank)
   
